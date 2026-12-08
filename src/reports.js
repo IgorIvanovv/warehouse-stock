@@ -19,7 +19,7 @@ const showReports = async (container, apiBase) => {
       .filter((movement) => movement.type === type)
       .reduce((sum, movement) => sum + movement.quantity, 0);
   section.append(
-    node("h2", "Движение товаров"),
+    node("h2", "Движение товаров за смену"),
     node(
       "p",
       `Принято ${total("in")} шт., выдано ${total("out")} шт. Отчёт загружен отдельным чанком, версия приложения ${__APP_VERSION__}.`,
