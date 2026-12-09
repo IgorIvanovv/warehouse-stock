@@ -82,7 +82,7 @@ const startApp = async (config) => {
   const main = node("main");
   const header = node("header");
   header.append(
-    node("h1", "Остатки"),
+    node("h1", "Остатки B"),
     node("span", `Версия ${__APP_VERSION__} · ${config.environment}`, "meta"),
   );
   const nav = node("nav");
