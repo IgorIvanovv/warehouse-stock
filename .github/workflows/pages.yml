@@ -38,7 +38,8 @@ jobs:
           # /<имя репозитория> у сайта проекта, пустая строка у своего домена.
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
           RELEASE_ID: demo
-
+      - name: Check JS size
+        run: node check-size.mjs dist-demo 250000
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist-demo
