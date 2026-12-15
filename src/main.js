@@ -1,3 +1,4 @@
+import * as Sentry from "@sentry/browser";
 import box from "./box.svg";
 import "./style.css";
 
@@ -189,6 +190,15 @@ const start = async () => {
   ) {
     throw new Error("В конфигурации нужны apiBase и environment");
   }
+  Sentry.init({
+    dsn: config.sentryDsn,
+    environment: config.environment,
+    release: __APP_VERSION__,
+    integrations: [Sentry.browserTracingIntegration()],
+    tracesSampleRate: 0.1,
+    dataCollection: { userInfo: false },
+  });
+
   await startApp(config);
 };
 

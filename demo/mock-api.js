@@ -55,7 +55,11 @@ window.fetch = async (resource, options = {}) => {
   const url = new URL(resource instanceof Request ? resource.url : resource, window.location.href);
   const method = (options.method ?? "GET").toUpperCase();
   if (url.pathname.endsWith("/app-config.json"))
-    return reply({ environment: "demo", apiBase: "/api" });
+    return reply({
+  environment: "training",
+  apiBase: "/api",
+  sentryDsn: "https://5d788f4109e03f5ea95fa0f666ca48aa@04512607254216704.ingest.de.sentry.io/4512607268503632",
+});
   const match = url.pathname.match(/\/api\/(products|movements)(?:\/(\d+))?$/);
   if (!match) return network(resource, options);
   const state = load();

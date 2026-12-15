@@ -1,3 +1,4 @@
+import { sentryVitePlugin } from "@sentry/bundler-plugins/vite";
 import { defineConfig } from "vite";
 import { readFile } from "node:fs/promises";
 
@@ -22,7 +23,7 @@ const configure = (server) => {
 export default defineConfig({
   base: process.env.BASE_PATH ?? "/",
   define: { __APP_VERSION__: JSON.stringify(release) },
-  build: { sourcemap: process.env.SOURCEMAP === "true", assetsInlineLimit: 0 },
+  build: { sourcemap: "hidden", assetsInlineLimit: 0 },
   server: {
     host: "127.0.0.1",
     port: 5173,
@@ -48,5 +49,13 @@ export default defineConfig({
         });
       },
     },
+    sentryVitePlugin({
+      org: process.env.SENTRY_ORG,
+      project: process.env.SENTRY_PROJECT,
+      authToken: process.env.SENTRY_AUTH_TOKEN,
+      sourcemaps: {
+         upload: false,
+      },
+    }),
   ],
 });
