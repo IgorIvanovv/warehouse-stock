@@ -58,7 +58,7 @@ window.fetch = async (resource, options = {}) => {
     return reply({
   environment: "training",
   apiBase: "/api",
-  sentryDsn: "https://5d788f4109e03f5ea95fa0f666ca48aa@04512607254216704.ingest.de.sentry.io/4512607268503632",
+  sentryDsn: "https://5d788f4109e03f5ea95fa0f666ca48aa@o4512607254216704.ingest.de.sentry.io/4512607268503632",
 });
   const match = url.pathname.match(/\/api\/(products|movements)(?:\/(\d+))?$/);
   if (!match) return network(resource, options);
