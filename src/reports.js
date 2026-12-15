@@ -5,6 +5,7 @@ const node = (tag, text) => {
 };
 
 const showReports = async (container, apiBase) => {
+    throw new Error("Sentry source map test");
   const [products, movements] = await Promise.all(
     ["products", "movements"].map(async (name) => {
       const response = await fetch(`${apiBase}/${name}`);
