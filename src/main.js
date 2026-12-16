@@ -112,6 +112,7 @@ const startApp = async (config) => {
         const { default: showReports } = await import("./reports.js");
         if (route() === path) await showReports(content, config.apiBase);
       } catch (reason) {
+        Sentry.captureException(reason);
         if (route() === path) content.replaceChildren(node("p", reason.message, "error"));
       }
       return;
