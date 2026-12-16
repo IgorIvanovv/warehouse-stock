@@ -204,7 +204,7 @@ const start = async () => {
     environment: config.environment,
     release: __APP_VERSION__,
     integrations: [Sentry.browserTracingIntegration()],
-    tracesSampleRate: 1,
+    tracesSampleRate: 0.1,
     dataCollection: { userInfo: false },
   });
 
