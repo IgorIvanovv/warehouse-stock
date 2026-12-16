@@ -174,9 +174,17 @@ const startApp = async (config) => {
     render();
   });
   window.addEventListener("popstate", render);
-  const response = await fetch(`${config.apiBase}/products`);
-  if (!response.ok) throw new Error(`API ответил ${response.status}`);
-  products = await response.json();
+  products = await Sentry.startSpan(
+    {
+      name: "catalog.load-products",
+      op: "ui.load",
+    },
+    async () => {
+      const response = await fetch(`${config.apiBase}/products`);
+      if (!response.ok) throw new Error(`API ответил ${response.status}`);
+      return await response.json();
+    },
+  );  
   await render();
 };
 
@@ -196,7 +204,7 @@ const start = async () => {
     environment: config.environment,
     release: __APP_VERSION__,
     integrations: [Sentry.browserTracingIntegration()],
-    tracesSampleRate: 0.1,
+    tracesSampleRate: 1,
     dataCollection: { userInfo: false },
   });
 
